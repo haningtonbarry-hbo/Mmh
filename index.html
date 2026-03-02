@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hermosa Ultimate | Shantel's World</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Quicksand:wght@300;600&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #ff007f;
+            --purple: #7a00ff;
+            --cyan: #00f2ff;
+            --dark: #050505;
+            --gold: #ffd700;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        body {
+            background-color: var(--dark);
+            color: white;
+            font-family: 'Quicksand', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #canvas { position: fixed; top: 0; left: 0; z-index: -1; background: radial-gradient(circle at center, #1a1a2e 0%, #050505 100%); }
+
+        .nav-header {
+            position: absolute; top: 25px; width: 90%; max-width: 600px;
+            display: flex; justify-content: space-between; z-index: 100;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            padding: 10px 20px; border-radius: 50px; color: white; cursor: pointer;
+            backdrop-filter: blur(10px); font-weight: bold; font-size: 0.7rem; letter-spacing: 2px;
+        }
+
+        .container {
+            width: 90%; max-width: 480px;
+            background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(25px);
+            border-radius: 40px; padding: 40px; border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8); text-align: center;
+        }
+
+        .screen { display: none; animation: slideUp 0.6s forwards; }
+        .active { display: block; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px) scale(0.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+        h1 { font-family: 'Syncopate', sans-serif; font-size: 1.4rem; margin-bottom: 20px; color: var(--cyan); text-shadow: 0 0 10px var(--cyan); }
+
+        .action-btn {
+            width: 100%; padding: 16px; margin: 10px 0; border: none; border-radius: 15px;
+            background: linear-gradient(45deg, var(--purple), var(--pink)); color: white;
+            font-weight: 700; cursor: pointer; font-size: 1rem;
+        }
+
+        #stress-ball {
+            width: 80px; height: 80px; background: radial-gradient(circle at 30% 30%, var(--pink), #440022);
+            border-radius: 50%; margin: 20px auto; cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 0, 127, 0.4);
+        }
+
+        .quiz-input {
+            width: 100%; padding: 15px; border-radius: 15px; border: 1px solid var(--cyan);
+            background: transparent; color: white; text-align: center; margin-bottom: 15px;
+        }
+
+        /* Gothic Love Styling */
+        .gothic-love {
+            font-family: 'UnifrakturMaguntia', serif; font-size: 1.6rem;
+            color: var(--gold); margin-top: 20px; display: none;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .mom-reminder { color: var(--cyan); font-weight: bold; margin-top: 10px; display: none; font-size: 0.9rem;}
+        #final-word { display: none; margin-top: 15px; font-size: 0.8rem; opacity: 0.6; color: var(--pink); }
+
+        /* Kisses animation */
+        .emoji { position: fixed; bottom: -50px; font-size: 2rem; animation: flyUp 3s linear forwards; z-index: 1000; pointer-events: none; }
+        @keyframes flyUp { 
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) translateX(calc(-100px + 200px * var(--rnd))) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas"></canvas>
+
+    <div class="nav-header">
+        <button class="nav-btn" onclick="prev()">BACK</button>
+        <button class="nav-btn" onclick="next()">NEXT</button>
+    </div>
+
+    <div class="container">
+        <div id="screen1" class="screen active">
+            <h2 style="font-size: 0.6rem; letter-spacing: 5px; color: var(--pink); margin-bottom: 10px;">SYSTEM: SHANTEL</h2>
+            <h1>HERMOSA OS</h1>
+            <p style="opacity: 0.7;">Ready for school on Tuesday? Let's recalibrate your stress levels first.</p>
+            <button class="action-btn" onclick="next()">Initialize Hub</button>
+        </div>
+
+        <div id="screen2" class="screen">
+            <h1>Identity Check</h1>
+            <p>Verify you are the girl who started talking to me via IG Reels.</p>
+            <input type="text" id="ans" class="quiz-input" placeholder="How did we start talking?">
+            <button class="action-btn" onclick="verify()">Unlock Sanctuary</button>
+            <div id="v-msg" style="margin-top:10px; font-size: 0.8rem;"></div>
+        </div>
+
+        <div id="screen3" class="screen">
+            <h1>Stress Squasher</h1>
+            <p>Tap the ball to destroy your school anxiety!</p>
+            <div id="stress-ball" onclick="squash()"></div>
+            <p id="s-counter" style="color: var(--cyan);">Stress Level: 100%</p>
+            <button class="action-btn" style="background: rgba(255,255,255,0.1);" onclick="next()">I'm Ready</button>
+        </div>
+
+        <div id="screen4" class="screen">
+            <h1>Sanctuary</h1>
+            <button class="action-btn" style="background: rgba(0,0,0,0.3);" onclick="getBdayJoke()">October 5th Special</button>
+            <button class="action-btn" id="kissBtn" onclick="explode()">Send Barry a Hug 🫂</button>
+            
+            <div id="joke-area" style="margin: 15px 0; font-style: italic; color: #eee; font-size: 0.9rem;"></div>
+            
+            <div id="gothic" class="gothic-love">jus know that i really love u alot Shan🥰💕</div>
+            <div id="mom" class="mom-reminder">usisahau kugotea ur mom😀</div>
+            <div id="f-word">i'll always be me💕</div>
+        </div>
+    </div>
+
+    <script>
+        let current = 1;
+        function next() { if(current < 4) show(current + 1); }
+        function prev() { if(current > 1) show(current - 1); }
+        function show(n) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen'+n).classList.add('active');
+            current = n;
+        }
+
+        function verify() {
+            let val = document.getElementById('ans').value.toLowerCase();
+            if(val.includes('reel') || val.includes('instagram')) {
+                document.getElementById('v-msg').innerHTML = "Access Granted.";
+                setTimeout(next, 1000);
+            } else { document.getElementById('v-msg').innerHTML = "Try again, beautiful."; }
+        }
+
+        let stress = 100;
+        function squash() {
+            stress -= 10;
+            document.getElementById('stress-ball').style.transform = "scale(0.8)";
+            setTimeout(() => document.getElementById('stress-ball').style.transform = "scale(1)", 100);
+            document.getElementById('s-counter').innerText = `Stress Level: ${Math.max(0, stress)}%`;
+            if(stress <= 0) document.getElementById('s-counter').innerText = "Stress Obliterated! ✨";
+        }
+
+        function getBdayJoke() {
+            document.getElementById('joke-area').innerHTML = "Since your birthday is on <span style='color:var(--gold)'>5th October</span>, school re-opening on Tuesday is actually illegal for you. It's a birthday privilege! 😉";
+        }
+
+        function explode() {
+            document.getElementById('kissBtn').style.display = 'none';
+            const ems = ['💋', '🫂', '😘', '❤️'];
+            for(let i=0; i<45; i++) {
+                setTimeout(() => {
+                    const e = document.createElement('div');
+                    e.classList.add('emoji');
+                    e.innerText = ems[Math.floor(Math.random()*ems.length)];
+                    e.style.left = Math.random()*100 + 'vw';
+                    e.style.setProperty('--rnd', Math.random());
+                    document.body.appendChild(e);
+                    setTimeout(() => e.remove(), 3000);
+                }, i * 60);
+            }
+            setTimeout(() => { document.getElementById('gothic').style.display = 'block'; }, 1000);
+            setTimeout(() => { document.getElementById('mom').style.display = 'block'; }, 2500);
+            setTimeout(() => { document.getElementById('f-word').style.display = 'block'; }, 4000);
+        }
+
+        // Canvas Background logic
+        const cvs = document.getElementById('canvas');
+        const ctx = cvs.getContext('2d');
+        let stars = [];
+        function resize() { cvs.width = window.innerWidth; cvs.height = window.innerHeight; }
+        window.addEventListener('resize', resize);
+        resize();
+        for(let i=0; i<100; i++) stars.push({ x: Math.random()*cvs.width, y: Math.random()*cvs.height, r: Math.random()*1.2, d: Math.random()*0.4 });
+        function draw() {
+            ctx.clearRect(0,0,cvs.width, cvs.height);
+            ctx.fillStyle = "white";
+            stars.forEach(s => {
+                ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI*2); ctx.fill();
+                s.y += s.d; if(s.y > cvs.height) s.y = 0;
+            });
+            requestAnimationFrame(draw);
+        }
+        draw();
+    </script>
+</body>
+</html>
